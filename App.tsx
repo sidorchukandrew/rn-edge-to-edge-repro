@@ -1,45 +1,33 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { Button, Modal, View } from 'react-native';
+import { SystemBars } from 'react-native-edge-to-edge';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const [visible, setVisible] = useState(false);
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View
+      style={{
+        backgroundColor: 'black',
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <SystemBars style="light" />
+      <Button title="Show modal" onPress={() => setVisible(true)} />
+      <Modal
+        navigationBarTranslucent
+        statusBarTranslucent
+        visible={visible}
+        onRequestClose={() => setVisible(false)}
+        animationType="slide"
+        onDismiss={() => setVisible(false)}
+      >
+        <SystemBars style="dark" />
+      </Modal>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
